@@ -1,0 +1,50 @@
+name: Refresh PlayStation scores
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the refreshed ps-games.json to main
+  actions: write # start deploy.yml; a push made with GITHUB_TOKEN does not trigger it
+
+concurrency:
+  group: refresh-ps-scores
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  refresh:
+    # A manual run from another branch would commit there and then deploy main.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # No npm ci: --refresh uses only Node built-ins, so no dependency code
+      # runs in the job that holds the IGDB credentials and can push to main.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh ratings from IGDB
+        run: node scripts/add-ps-game.js --refresh
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+
+      - name: Commit and deploy if a score changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/data/ps-games.json; then
+            echo "No score changed: nothing to commit or deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh PlayStation game scores from IGDB" -- public/data/ps-games.json
+          git push
+          gh workflow run deploy.yml --ref main
