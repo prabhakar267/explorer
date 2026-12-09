@@ -31,6 +31,14 @@ To toggle platinum trophy status on existing games:
 npm run games -- --platinum
 ```
 
+To re-read every game's IGDB rating (non-interactive; the `Refresh PlayStation scores` workflow runs this weekly):
+
+```bash
+npm run games -- --refresh
+```
+
+Each entry is looked up by its `igdbId`, which new adds store automatically. An entry without one is skipped, and a game IGDB returns no rating for keeps its stored score. The file is rewritten only if a score moved.
+
 ## extract-us-parks.cjs
 
 Fetches the canonical 64 US National Parks from the NPS API and writes `public/data/us-parks.json`. The expected count is asserted via `EXPECTED_PARKS` — bump it when a park is designated or redesignated.

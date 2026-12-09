@@ -3,7 +3,9 @@
  * Search the IGDB API for PlayStation games and add them to ps-games.json.
  *
  * Usage:
- *   node scripts/add-ps-game.js
+ *   node scripts/add-ps-game.js              search and add games
+ *   node scripts/add-ps-game.js --platinum   toggle platinum trophies
+ *   node scripts/add-ps-game.js --refresh    re-read every rating from IGDB (non-interactive)
  *
  * Requires Twitch developer credentials (IGDB uses Twitch OAuth).
  * Set TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET in .env
@@ -13,7 +15,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { search, confirm } from '@inquirer/prompts';
+
+// Loaded in run() for the interactive modes only, so --refresh runs without node_modules.
+let search, confirm;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -141,7 +145,53 @@ async function runPlatinum() {
   }
 }
 
+async function runRefresh() {
+  // Not loadGames(): an unreadable file must fail the run, not look like an empty list.
+  const games = JSON.parse(readFileSync(OUTPUT_PATH, 'utf8'));
+  const withId = [];
+  for (const g of games) {
+    if (Number.isInteger(g.igdbId)) withId.push(g);
+    else console.log(`  skipped (no igdbId): ${g.title}`);
+  }
+
+  await authenticate();
+  const ratings = new Map();
+  // IGDB returns 10 rows unless told otherwise and at most 500 per request.
+  for (let i = 0; i < withId.length; i += 500) {
+    const ids = withId.slice(i, i + 500).map((g) => g.igdbId);
+    const rows = await igdbQuery('games', `fields rating; where id = (${ids.join(',')}); limit 500;`);
+    for (const row of rows) ratings.set(row.id, row.rating);
+  }
+
+  let changed = 0;
+  for (const g of withId) {
+    const rating = ratings.get(g.igdbId);
+    if (!rating) {
+      console.log(`  kept ${g.rating} (IGDB returned no rating): ${g.title}`);
+      continue;
+    }
+    const rounded = Math.round(rating);
+    if (rounded === g.rating) continue;
+    console.log(`  ${g.title}: ${g.rating} → ${rounded}`);
+    g.rating = rounded;
+    changed++;
+  }
+
+  if (!changed) {
+    console.log(`No score changed (${withId.length} games checked).`);
+    return;
+  }
+  saveGames(games);
+  console.log(`Updated ${changed} of ${withId.length} scores.`);
+}
+
 async function run() {
+  if (process.argv.includes('--refresh')) {
+    return runRefresh();
+  }
+
+  ({ search, confirm } = await import('@inquirer/prompts'));
+
   if (process.argv.includes('--platinum')) {
     return runPlatinum();
   }
@@ -219,7 +269,7 @@ async function run() {
 
     if (ok) {
       const platinum = await confirm({ message: 'Platinum trophy earned?', default: false });
-      const entry = { title: game.name, platform, genre, cover, rating, collection, themes, developer, url, platinum };
+      const entry = { title: game.name, igdbId: game.id, platform, genre, cover, rating, collection, themes, developer, url, platinum };
       games.push(entry);
       existing.add(game.name);
       saveGames(games);

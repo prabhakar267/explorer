@@ -1,6 +1,7 @@
 [
   {
     "title": "God of War Ragnarök",
+    "igdbId": 112875,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
@@ -17,6 +18,7 @@
   },
   {
     "title": "God of War",
+    "igdbId": 19560,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
@@ -32,6 +34,7 @@
   },
   {
     "title": "The Last of Us Part I",
+    "igdbId": 204350,
     "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa1gq.jpg",
@@ -48,6 +51,7 @@
   },
   {
     "title": "The Last of Us Part II",
+    "igdbId": 26192,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
@@ -64,6 +68,7 @@
   },
   {
     "title": "Days Gone",
+    "igdbId": 19561,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94bn.jpg",
@@ -82,6 +87,7 @@
   },
   {
     "title": "Ghost of Yotei",
+    "igdbId": 317627,
     "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
@@ -99,6 +105,7 @@
   },
   {
     "title": "Grand Theft Auto V",
+    "igdbId": 239064,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
@@ -115,6 +122,7 @@
   },
   {
     "title": "NieR: Automata",
+    "igdbId": 11208,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pcj.jpg",
@@ -132,6 +140,7 @@
   },
   {
     "title": "Marvel's Spider-Man",
+    "igdbId": 19565,
     "platform": "PS4",
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
@@ -149,6 +158,7 @@
   },
   {
     "title": "Red Dead Redemption 2",
+    "igdbId": 25076,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
@@ -164,6 +174,7 @@
   },
   {
     "title": "Red Dead Redemption",
+    "igdbId": 434,
     "platform": "PS3",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lcv.jpg",
@@ -179,6 +190,7 @@
   },
   {
     "title": "Uncharted 4: A Thief's End",
+    "igdbId": 7331,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
@@ -195,6 +207,7 @@
   },
   {
     "title": "Uncharted: The Lost Legacy",
+    "igdbId": 26193,
     "platform": "PS4",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tp9.jpg",
@@ -209,6 +222,7 @@
   },
   {
     "title": "Mafia: The Old Country",
+    "igdbId": 314276,
     "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa9dq.jpg",
@@ -222,6 +236,7 @@
   },
   {
     "title": "Death Stranding 2: On the Beach",
+    "igdbId": 228530,
     "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ipx.jpg",
@@ -240,6 +255,7 @@
   },
   {
     "title": "Hogwarts Legacy",
+    "igdbId": 136625,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaav6.jpg",
@@ -256,6 +272,7 @@
   },
   {
     "title": "Assassin's Creed Origins",
+    "igdbId": 28540,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbe.jpg",
@@ -272,6 +289,7 @@
   },
   {
     "title": "NieR Replicant ver.1.22474487139...",
+    "igdbId": 131999,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5h0n.jpg",
@@ -288,6 +306,7 @@
   },
   {
     "title": "Marvel's Spider-Man 2",
+    "igdbId": 127044,
     "platform": "PS5",
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
@@ -306,6 +325,7 @@
   },
   {
     "title": "Marvel's Spider-Man: Miles Morales",
+    "igdbId": 134581,
     "platform": "PS4",
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1j.jpg",
@@ -322,6 +342,7 @@
   },
   {
     "title": "Ghost of Tsushima",
+    "igdbId": 75235,
     "platform": "PS4",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
@@ -339,6 +360,7 @@
   },
   {
     "title": "Street Fighter 6",
+    "igdbId": 191692,
     "platform": "PS4",
     "genre": "Fighting",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
@@ -353,6 +375,7 @@
   },
   {
     "title": "Horizon Chase Turbo",
+    "igdbId": 96476,
     "platform": "PS Vita",
     "genre": "Racing",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27ow.jpg",
@@ -367,6 +390,7 @@
   },
   {
     "title": "It Takes Two",
+    "igdbId": 135243,
     "platform": "PS4",
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
@@ -380,6 +404,7 @@
   },
   {
     "title": "007 First Light",
+    "igdbId": 141114,
     "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaoiz.jpg",
@@ -395,6 +420,7 @@
   },
   {
     "title": "Assassin's Creed Black Flag Resynced",
+    "igdbId": 337738,
     "platform": "PS5",
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobyue.jpg",
