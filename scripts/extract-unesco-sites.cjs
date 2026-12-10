@@ -318,9 +318,9 @@ async function main() {
 
   const wiki = {};
   const lite = sites.map((s) => {
-    // `id` is the UNESCO reference number, used only to reconcile the CSV
-    // with SESSION_48_SITES — the client keys everything off `name`.
-    const { wikipedia, id, ...rest } = s;
+    // `id` (the UNESCO reference number) is kept: visited-unesco.json keys
+    // off it. unesco-wiki.json is still keyed by name.
+    const { wikipedia, ...rest } = s;
     if (wikipedia) wiki[s.name] = wikipedia;
     return rest;
   });

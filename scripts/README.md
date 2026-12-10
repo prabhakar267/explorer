@@ -2,7 +2,7 @@
 
 ## manage-visited.js
 
-Interactive CLI to mark/unmark UNESCO World Heritage Sites and US National Parks as visited. Provides a fuzzy search interface to find sites and toggle their visited status. Data is saved to `public/data/visited-unesco.json` and `public/data/visited-parks.json`.
+Interactive CLI to mark/unmark UNESCO World Heritage Sites and US National Parks as visited. Provides a fuzzy search interface to find sites and toggle their visited status. Data is saved to `public/data/visited-unesco.json` (UNESCO reference numbers, the `id` field of `unesco-sites.json`) and `public/data/visited-parks.json` (park `id`s from `us-parks.json` (the NPS `parkCode`, except `seki-sequoia` and `seki-kings-canyon`, which share the parkCode `seki`)), so renaming a site does not lose a visit.
 
 ```bash
 npm run visited

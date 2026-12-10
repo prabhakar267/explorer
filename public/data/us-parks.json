@@ -3,6 +3,7 @@
     "name": "Acadia",
     "fullName": "Acadia National Park",
     "parkCode": "acad",
+    "id": "acad",
     "designation": "National Park",
     "states": [
       "Maine"
@@ -96,6 +97,7 @@
     "name": "American Samoa",
     "fullName": "National Park of American Samoa",
     "parkCode": "npsa",
+    "id": "npsa",
     "designation": "National Park",
     "states": [
       "American Samoa"
@@ -147,6 +149,7 @@
     "name": "Arches",
     "fullName": "Arches National Park",
     "parkCode": "arch",
+    "id": "arch",
     "designation": "National Park",
     "states": [
       "Utah"
@@ -219,6 +222,7 @@
     "name": "Badlands",
     "fullName": "Badlands National Park",
     "parkCode": "badl",
+    "id": "badl",
     "designation": "National Park",
     "states": [
       "South Dakota"
@@ -277,6 +281,7 @@
     "name": "Big Bend",
     "fullName": "Big Bend National Park",
     "parkCode": "bibe",
+    "id": "bibe",
     "designation": "National Park",
     "states": [
       "Texas"
@@ -370,6 +375,7 @@
     "name": "Biscayne",
     "fullName": "Biscayne National Park",
     "parkCode": "bisc",
+    "id": "bisc",
     "designation": "National Park",
     "states": [
       "Florida"
@@ -435,6 +441,7 @@
     "name": "Black Canyon of the Gunnison",
     "fullName": "Black Canyon Of The Gunnison National Park",
     "parkCode": "blca",
+    "id": "blca",
     "designation": "National Park",
     "states": [
       "Colorado"
@@ -472,6 +479,7 @@
     "name": "Bryce Canyon",
     "fullName": "Bryce Canyon National Park",
     "parkCode": "brca",
+    "id": "brca",
     "designation": "National Park",
     "states": [
       "Utah"
@@ -530,6 +538,7 @@
     "name": "Canyonlands",
     "fullName": "Canyonlands National Park",
     "parkCode": "cany",
+    "id": "cany",
     "designation": "National Park",
     "states": [
       "Utah"
@@ -602,6 +611,7 @@
     "name": "Capitol Reef",
     "fullName": "Capitol Reef National Park",
     "parkCode": "care",
+    "id": "care",
     "designation": "National Park",
     "states": [
       "Utah"
@@ -660,6 +670,7 @@
     "name": "Carlsbad Caverns",
     "fullName": "Carlsbad Caverns National Park",
     "parkCode": "cave",
+    "id": "cave",
     "designation": "National Park",
     "states": [
       "New Mexico"
@@ -725,6 +736,7 @@
     "name": "Channel Islands",
     "fullName": "Channel Islands National Park",
     "parkCode": "chis",
+    "id": "chis",
     "designation": "National Park",
     "states": [
       "California"
@@ -783,6 +795,7 @@
     "name": "Chiricahua",
     "fullName": "Chiricahua National Park",
     "parkCode": "chir",
+    "id": "chir",
     "designation": "National Park",
     "states": [
       "Arizona"
@@ -848,6 +861,7 @@
     "name": "Congaree",
     "fullName": "Congaree National Park",
     "parkCode": "cong",
+    "id": "cong",
     "designation": "National Park",
     "states": [
       "South Carolina"
@@ -906,6 +920,7 @@
     "name": "Crater Lake",
     "fullName": "Crater Lake National Park",
     "parkCode": "crla",
+    "id": "crla",
     "designation": "National Park",
     "states": [
       "Oregon"
@@ -985,6 +1000,7 @@
     "name": "Cuyahoga Valley",
     "fullName": "Cuyahoga Valley National Park",
     "parkCode": "cuva",
+    "id": "cuva",
     "designation": "National Park",
     "states": [
       "Ohio"
@@ -1043,6 +1059,7 @@
     "name": "Death Valley",
     "fullName": "Death Valley National Park",
     "parkCode": "deva",
+    "id": "deva",
     "designation": "National Park",
     "states": [
       "California",
@@ -1137,6 +1154,7 @@
     "name": "Denali",
     "fullName": "Denali National Park & Preserve",
     "parkCode": "dena",
+    "id": "dena",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -1230,6 +1248,7 @@
     "name": "Dry Tortugas",
     "fullName": "Dry Tortugas National Park",
     "parkCode": "drto",
+    "id": "drto",
     "designation": "National Park",
     "states": [
       "Florida"
@@ -1302,6 +1321,7 @@
     "name": "Everglades",
     "fullName": "Everglades National Park",
     "parkCode": "ever",
+    "id": "ever",
     "designation": "National Park",
     "states": [
       "Florida"
@@ -1367,6 +1387,7 @@
     "name": "Gates of the Arctic",
     "fullName": "Gates Of The Arctic National Park & Preserve",
     "parkCode": "gaar",
+    "id": "gaar",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -1425,6 +1446,7 @@
     "name": "Gateway Arch",
     "fullName": "Gateway Arch National Park",
     "parkCode": "jeff",
+    "id": "jeff",
     "designation": "National Park",
     "states": [
       "Missouri"
@@ -1511,6 +1533,7 @@
     "name": "Glacier",
     "fullName": "Glacier National Park",
     "parkCode": "glac",
+    "id": "glac",
     "designation": "National Park",
     "states": [
       "Montana"
@@ -1604,6 +1627,7 @@
     "name": "Glacier Bay",
     "fullName": "Glacier Bay National Park & Preserve",
     "parkCode": "glba",
+    "id": "glba",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -1669,6 +1693,7 @@
     "name": "Grand Canyon",
     "fullName": "Grand Canyon National Park",
     "parkCode": "grca",
+    "id": "grca",
     "designation": "National Park",
     "states": [
       "Arizona"
@@ -1734,6 +1759,7 @@
     "name": "Grand Teton",
     "fullName": "Grand Teton National Park",
     "parkCode": "grte",
+    "id": "grte",
     "designation": "National Park",
     "states": [
       "Wyoming"
@@ -1827,6 +1853,7 @@
     "name": "Great Basin",
     "fullName": "Great Basin National Park",
     "parkCode": "grba",
+    "id": "grba",
     "designation": "National Park",
     "states": [
       "Nevada"
@@ -1913,6 +1940,7 @@
     "name": "Great Sand Dunes",
     "fullName": "Great Sand Dunes National Park & Preserve",
     "parkCode": "grsa",
+    "id": "grsa",
     "designation": "National Park & Preserve",
     "states": [
       "Colorado"
@@ -1992,6 +2020,7 @@
     "name": "Great Smoky Mountains",
     "fullName": "Great Smoky Mountains National Park",
     "parkCode": "grsm",
+    "id": "grsm",
     "designation": "National Park",
     "states": [
       "North Carolina",
@@ -2072,6 +2101,7 @@
     "name": "Guadalupe Mountains",
     "fullName": "Guadalupe Mountains National Park",
     "parkCode": "gumo",
+    "id": "gumo",
     "designation": "National Park",
     "states": [
       "Texas"
@@ -2137,6 +2167,7 @@
     "name": "Haleakalā",
     "fullName": "Haleakalā National Park",
     "parkCode": "hale",
+    "id": "hale",
     "designation": "National Park",
     "states": [
       "Hawaii"
@@ -2188,6 +2219,7 @@
     "name": "Hawaiʻi Volcanoes",
     "fullName": "Hawaiʻi Volcanoes National Park",
     "parkCode": "havo",
+    "id": "havo",
     "designation": "National Park",
     "states": [
       "Hawaii"
@@ -2281,6 +2313,7 @@
     "name": "Hot Springs",
     "fullName": "Hot Springs National Park",
     "parkCode": "hosp",
+    "id": "hosp",
     "designation": "National Park",
     "states": [
       "Arkansas"
@@ -2374,6 +2407,7 @@
     "name": "Indiana Dunes",
     "fullName": "Indiana Dunes National Park",
     "parkCode": "indu",
+    "id": "indu",
     "designation": "National Park",
     "states": [
       "Indiana"
@@ -2453,6 +2487,7 @@
     "name": "Isle Royale",
     "fullName": "Isle Royale National Park",
     "parkCode": "isro",
+    "id": "isro",
     "designation": "National Park",
     "states": [
       "Michigan"
@@ -2504,6 +2539,7 @@
     "name": "Joshua Tree",
     "fullName": "Joshua Tree National Park",
     "parkCode": "jotr",
+    "id": "jotr",
     "designation": "National Park",
     "states": [
       "California"
@@ -2583,6 +2619,7 @@
     "name": "Katmai",
     "fullName": "Katmai National Park & Preserve",
     "parkCode": "katm",
+    "id": "katm",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -2641,6 +2678,7 @@
     "name": "Kenai Fjords",
     "fullName": "Kenai Fjords National Park",
     "parkCode": "kefj",
+    "id": "kefj",
     "designation": "National Park",
     "states": [
       "Alaska"
@@ -2734,6 +2772,7 @@
     "name": "Kings Canyon",
     "fullName": "Sequoia & Kings Canyon National Parks",
     "parkCode": "seki",
+    "id": "seki-kings-canyon",
     "designation": "National Parks",
     "states": [
       "California"
@@ -2792,6 +2831,7 @@
     "name": "Kobuk Valley",
     "fullName": "Kobuk Valley National Park",
     "parkCode": "kova",
+    "id": "kova",
     "designation": "National Park",
     "states": [
       "Alaska"
@@ -2871,6 +2911,7 @@
     "name": "Lake Clark",
     "fullName": "Lake Clark National Park & Preserve",
     "parkCode": "lacl",
+    "id": "lacl",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -2957,6 +2998,7 @@
     "name": "Lassen Volcanic",
     "fullName": "Lassen Volcanic National Park",
     "parkCode": "lavo",
+    "id": "lavo",
     "designation": "National Park",
     "states": [
       "California"
@@ -3029,6 +3071,7 @@
     "name": "Mammoth Cave",
     "fullName": "Mammoth Cave National Park",
     "parkCode": "maca",
+    "id": "maca",
     "designation": "National Park",
     "states": [
       "Kentucky"
@@ -3108,6 +3151,7 @@
     "name": "Mesa Verde",
     "fullName": "Mesa Verde National Park",
     "parkCode": "meve",
+    "id": "meve",
     "designation": "National Park",
     "states": [
       "Colorado"
@@ -3180,6 +3224,7 @@
     "name": "Mount Rainier",
     "fullName": "Mount Rainier National Park",
     "parkCode": "mora",
+    "id": "mora",
     "designation": "National Park",
     "states": [
       "Washington"
@@ -3259,6 +3304,7 @@
     "name": "New River Gorge",
     "fullName": "New River Gorge National Park & Preserve",
     "parkCode": "neri",
+    "id": "neri",
     "designation": "National Park & Preserve",
     "states": [
       "West Virginia"
@@ -3338,6 +3384,7 @@
     "name": "North Cascades",
     "fullName": "North Cascades National Park",
     "parkCode": "noca",
+    "id": "noca",
     "designation": "National Park",
     "states": [
       "Washington"
@@ -3396,6 +3443,7 @@
     "name": "Olympic",
     "fullName": "Olympic National Park",
     "parkCode": "olym",
+    "id": "olym",
     "designation": "National Park",
     "states": [
       "Washington"
@@ -3454,6 +3502,7 @@
     "name": "Petrified Forest",
     "fullName": "Petrified Forest National Park",
     "parkCode": "pefo",
+    "id": "pefo",
     "designation": "National Park",
     "states": [
       "Arizona"
@@ -3547,6 +3596,7 @@
     "name": "Pinnacles",
     "fullName": "Pinnacles National Park",
     "parkCode": "pinn",
+    "id": "pinn",
     "designation": "National Park",
     "states": [
       "California"
@@ -3605,6 +3655,7 @@
     "name": "Redwood",
     "fullName": "Redwood National and State Parks",
     "parkCode": "redw",
+    "id": "redw",
     "designation": "National and State Parks",
     "states": [
       "California"
@@ -3698,6 +3749,7 @@
     "name": "Rocky Mountain",
     "fullName": "Rocky Mountain National Park",
     "parkCode": "romo",
+    "id": "romo",
     "designation": "National Park",
     "states": [
       "Colorado"
@@ -3770,6 +3822,7 @@
     "name": "Saguaro",
     "fullName": "Saguaro National Park",
     "parkCode": "sagu",
+    "id": "sagu",
     "designation": "National Park",
     "states": [
       "Arizona"
@@ -3835,6 +3888,7 @@
     "name": "Sequoia",
     "fullName": "Sequoia & Kings Canyon National Parks",
     "parkCode": "seki",
+    "id": "seki-sequoia",
     "designation": "National Parks",
     "states": [
       "California"
@@ -3893,6 +3947,7 @@
     "name": "Shenandoah",
     "fullName": "Shenandoah National Park",
     "parkCode": "shen",
+    "id": "shen",
     "designation": "National Park",
     "states": [
       "Virginia"
@@ -3958,6 +4013,7 @@
     "name": "Theodore Roosevelt",
     "fullName": "Theodore Roosevelt National Park",
     "parkCode": "thro",
+    "id": "thro",
     "designation": "National Park",
     "states": [
       "North Dakota"
@@ -4051,6 +4107,7 @@
     "name": "Virgin Islands",
     "fullName": "Virgin Islands National Park",
     "parkCode": "viis",
+    "id": "viis",
     "designation": "National Park",
     "states": [
       "U.S. Virgin Islands"
@@ -4109,6 +4166,7 @@
     "name": "Voyageurs",
     "fullName": "Voyageurs National Park",
     "parkCode": "voya",
+    "id": "voya",
     "designation": "National Park",
     "states": [
       "Minnesota"
@@ -4181,6 +4239,7 @@
     "name": "White Sands",
     "fullName": "White Sands National Park",
     "parkCode": "whsa",
+    "id": "whsa",
     "designation": "National Park",
     "states": [
       "New Mexico"
@@ -4239,6 +4298,7 @@
     "name": "Wind Cave",
     "fullName": "Wind Cave National Park",
     "parkCode": "wica",
+    "id": "wica",
     "designation": "National Park",
     "states": [
       "South Dakota"
@@ -4318,6 +4378,7 @@
     "name": "Wrangell–St. Elias",
     "fullName": "Wrangell - St Elias National Park & Preserve",
     "parkCode": "wrst",
+    "id": "wrst",
     "designation": "National Park & Preserve",
     "states": [
       "Alaska"
@@ -4411,6 +4472,7 @@
     "name": "Yellowstone",
     "fullName": "Yellowstone National Park",
     "parkCode": "yell",
+    "id": "yell",
     "designation": "National Park",
     "states": [
       "Idaho",
@@ -4506,6 +4568,7 @@
     "name": "Yosemite",
     "fullName": "Yosemite National Park",
     "parkCode": "yose",
+    "id": "yose",
     "designation": "National Park",
     "states": [
       "California"
@@ -4599,6 +4662,7 @@
     "name": "Zion",
     "fullName": "Zion National Park",
     "parkCode": "zion",
+    "id": "zion",
     "designation": "National Park",
     "states": [
       "Utah"

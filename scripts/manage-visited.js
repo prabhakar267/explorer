@@ -12,14 +12,14 @@ const COLLECTIONS = {
     label: 'UNESCO World Heritage Sites',
     sitesFile: join(DATA_DIR, 'unesco-sites.json'),
     visitedFile: join(DATA_DIR, 'visited-unesco.json'),
-    nameField: 'name',
+    keyField: 'id',
     displayFn: (site) => `${site.name} (${site.country}, ${site.year})`,
   },
   parks: {
     label: 'US National Parks',
     sitesFile: join(DATA_DIR, 'us-parks.json'),
     visitedFile: join(DATA_DIR, 'visited-parks.json'),
-    nameField: 'name',
+    keyField: 'id',
     displayFn: (site) => `${site.name} (${site.state || site.states?.join(', ')})`,
   },
 };
@@ -44,27 +44,34 @@ async function run() {
   const collection = COLLECTIONS[collectionKey];
   const sites = loadJson(collection.sitesFile);
   const visited = new Set(loadJson(collection.visitedFile));
+  const key = collection.keyField;
+  const nameByKey = new Map(sites.map((s) => [s[key], s.name]));
+  const unknown = [...visited].filter((id) => !nameByKey.has(id));
+  if (unknown.length) {
+    console.warn(`Warning: visited ids not found in ${collection.label}: ${unknown.join(', ')}`);
+  }
   saveVisited(collection.visitedFile, [...visited]);
 
   while (true) {
-    const siteName = await search({
+    const siteId = await search({
       message: `Search ${collection.label} (Ctrl+C to exit):`,
       source: (input) => {
         const term = (input || '').toLowerCase();
         return sites
-          .filter((s) => s[collection.nameField].toLowerCase().includes(term))
+          .filter((s) => s.name.toLowerCase().includes(term))
           .map((s) => {
-            const isVisited = visited.has(s[collection.nameField]);
+            const isVisited = visited.has(s[key]);
             const prefix = isVisited ? '[✓]' : '[ ]';
             return {
               name: `${prefix} ${collection.displayFn(s)}`,
-              value: s[collection.nameField],
+              value: s[key],
             };
           });
       },
     });
 
-    const isVisited = visited.has(siteName);
+    const siteName = nameByKey.get(siteId);
+    const isVisited = visited.has(siteId);
     const action = isVisited ? 'unvisit' : 'visit';
 
     const confirmed = await confirm({
@@ -74,9 +81,9 @@ async function run() {
 
     if (confirmed) {
       if (action === 'visit') {
-        visited.add(siteName);
+        visited.add(siteId);
       } else {
-        visited.delete(siteName);
+        visited.delete(siteId);
       }
       saveVisited(collection.visitedFile, [...visited]);
       console.log(`  → ${siteName} marked as ${action === 'visit' ? 'visited' : 'not visited'}`);

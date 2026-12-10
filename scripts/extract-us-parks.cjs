@@ -86,12 +86,14 @@ const NAME_OVERRIDES = {
 const SEKI_SPLIT = [
     {
         name: 'Sequoia',
+        id: 'seki-sequoia',
         // Giant Forest area — the iconic Sequoia location.
         lat: 36.4864,
         lng: -118.5658,
     },
     {
         name: 'Kings Canyon',
+        id: 'seki-kings-canyon',
         // Grant Grove — Kings Canyon's main developed area.
         lat: 36.8879,
         lng: -118.5551,
@@ -247,7 +249,7 @@ function pickImages(images) {
 }
 
 /** Convert one NPS record to our flat park object. */
-function toPark(record, { nameOverride, latOverride, lngOverride } = {}) {
+function toPark(record, { nameOverride, latOverride, lngOverride, idOverride } = {}) {
     const lat = latOverride ?? parseFloat(record.latitude);
     const lng = lngOverride ?? parseFloat(record.longitude);
     if (Number.isNaN(lat) || Number.isNaN(lng)) return null;
@@ -261,6 +263,9 @@ function toPark(record, { nameOverride, latOverride, lngOverride } = {}) {
         name: displayName,
         fullName: record.fullName,
         parkCode: record.parkCode,
+        // Unique key for visited-parks.json. Equals parkCode except for the
+        // two parks split out of "seki", which share one parkCode.
+        id: idOverride || record.parkCode,
         designation: record.designation || 'National Park',
         states,
         state: states.length === 1 ? states[0] : states.join(', '),
@@ -302,6 +307,7 @@ async function main() {
             for (const split of SEKI_SPLIT) {
                 const park = toPark(record, {
                     nameOverride: split.name,
+                    idOverride: split.id,
                     latOverride: split.lat,
                     lngOverride: split.lng,
                 });
