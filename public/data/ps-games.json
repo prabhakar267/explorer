@@ -5,7 +5,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
     "rating": 91,
-    "collection": "God of War",
     "themes": [
       "Action",
       "Fantasy",
@@ -21,7 +20,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
     "rating": 92,
-    "collection": "God of War",
     "themes": [
       "Action",
       "Fantasy",
@@ -36,7 +34,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa1gq.jpg",
     "rating": 93,
-    "collection": "The Last of Us",
     "themes": [
       "Action",
       "Horror",
@@ -52,7 +49,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
     "rating": 90,
-    "collection": "The Last of Us",
     "themes": [
       "Action",
       "Horror",
@@ -68,7 +64,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94bn.jpg",
     "rating": 79,
-    "collection": "Days Gone",
     "themes": [
       "Action",
       "Horror",
@@ -86,7 +81,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
     "rating": 85,
-    "collection": "Ghost",
     "themes": [
       "Action",
       "Historical",
@@ -103,7 +97,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
     "rating": 87,
-    "collection": null,
     "themes": [
       "Action",
       "Comedy",
@@ -119,7 +112,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pcj.jpg",
     "rating": 90,
-    "collection": "NieR",
     "themes": [
       "Action",
       "Fantasy",
@@ -136,7 +128,6 @@
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
     "rating": 87,
-    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Stealth",
@@ -153,7 +144,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
     "rating": 93,
-    "collection": "Red Dead Redemption",
     "themes": [
       "Action",
       "Drama",
@@ -168,7 +158,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lcv.jpg",
     "rating": 89,
-    "collection": "Red Dead Redemption",
     "themes": [
       "Action",
       "Sandbox",
@@ -183,7 +172,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
     "rating": 90,
-    "collection": "Uncharted",
     "themes": [
       "Action",
       "Fantasy",
@@ -199,7 +187,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tp9.jpg",
     "rating": 82,
-    "collection": "Uncharted",
     "themes": [
       "Action",
       "Historical"
@@ -213,7 +200,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa9dq.jpg",
     "rating": 76,
-    "collection": "Mafia",
     "themes": [
       "Action"
     ],
@@ -226,7 +212,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ipx.jpg",
     "rating": 89,
-    "collection": "Death Stranding",
     "themes": [
       "Action",
       "Science fiction",
@@ -244,7 +229,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaav6.jpg",
     "rating": 79,
-    "collection": null,
     "themes": [
       "Action",
       "Fantasy",
@@ -260,7 +244,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbe.jpg",
     "rating": 81,
-    "collection": "Assassin's Creed",
     "themes": [
       "Action",
       "Historical",
@@ -276,7 +259,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5h0n.jpg",
     "rating": 84,
-    "collection": "NieR",
     "themes": [
       "Action",
       "Science fiction",
@@ -292,7 +274,6 @@
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
     "rating": 84,
-    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Science fiction",
@@ -310,7 +291,6 @@
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1j.jpg",
     "rating": 80,
-    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Stealth",
@@ -326,7 +306,6 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
     "rating": 88,
-    "collection": "Ghost",
     "themes": [
       "Action",
       "Historical",
@@ -343,7 +322,6 @@
     "genre": "Fighting",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
     "rating": 80,
-    "collection": "Street Fighter",
     "themes": [
       "Action",
       "Fantasy"
@@ -357,7 +335,6 @@
     "genre": "Racing",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27ow.jpg",
     "rating": 74,
-    "collection": "Horizon Chase",
     "themes": [
       "Action",
       "Kids"
@@ -371,7 +348,6 @@
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
     "rating": 88,
-    "collection": null,
     "themes": [
       "Action"
     ],
@@ -384,7 +360,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaoiz.jpg",
     "rating": 81,
-    "collection": "James Bond",
     "themes": [
       "Action",
       "Stealth"
@@ -399,7 +374,6 @@
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobyue.jpg",
     "rating": 81,
-    "collection": "Assassin's Creed",
     "themes": [
       "Action",
       "Science fiction",
@@ -417,7 +391,6 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
     "rating": 94,
-    "collection": "Grand Theft Auto",
     "themes": [
       "Action",
       "Comedy",

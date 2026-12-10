@@ -73,7 +73,7 @@ async function searchGames(query) {
   const platformFilter = PS_IDS.join(',');
   const results = await igdbQuery('games', `
     search "${query}";
-    fields name, genres.name, cover.image_id, first_release_date, rating, collections.name, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
+    fields name, genres.name, cover.image_id, first_release_date, rating, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
     where platforms = (${platformFilter});
     limit 10;
   `);
@@ -228,7 +228,6 @@ async function run() {
     const cover = getCoverUrl(game);
     const rating = game.rating ? Math.round(game.rating) : null;
     // IGDB lists the most specific series first; a game can be in several.
-    const collection = game.collections?.[0]?.name || null;
     const themes = game.themes?.map((t) => t.name) || [];
     const developer = game.involved_companies
       ?.find((c) => c.developer)?.company?.name || null;
@@ -239,7 +238,6 @@ async function run() {
     console.log(`  Genre:      ${genre || '—'}`);
     console.log(`  Year:       ${getYear(game)}`);
     console.log(`  Rating:     ${rating ? `${rating}/100` : '—'}`);
-    console.log(`  Collection: ${collection || '—'}`);
     console.log(`  Themes:     ${themes.length ? themes.join(', ') : '—'}`);
     console.log(`  Developer:  ${developer || '—'}`);
     console.log(`  URL:        ${url || '—'}`);
@@ -249,7 +247,7 @@ async function run() {
 
     if (ok) {
       const platinum = await confirm({ message: 'Platinum trophy earned?', default: false });
-      const entry = { title: game.name, igdbId: game.id, genre, cover, rating, collection, themes, developer, url, platinum };
+      const entry = { title: game.name, igdbId: game.id, genre, cover, rating, themes, developer, url, platinum };
       games.push(entry);
       existing.add(game.name);
       saveGames(games);
