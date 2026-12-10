@@ -2,11 +2,11 @@
   {
     "title": "God of War Ragnarök",
     "igdbId": 112875,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coba3d.jpg",
     "rating": 91,
-    "collection": null,
+    "collection": "God of War",
     "themes": [
       "Action",
       "Fantasy",
@@ -19,11 +19,11 @@
   {
     "title": "God of War",
     "igdbId": 19560,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobkt6.jpg",
     "rating": 92,
-    "collection": null,
+    "collection": "God of War",
     "themes": [
       "Action",
       "Fantasy",
@@ -39,7 +39,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa1gq.jpg",
     "rating": 93,
-    "collection": null,
+    "collection": "The Last of Us",
     "themes": [
       "Action",
       "Horror",
@@ -52,11 +52,11 @@
   {
     "title": "The Last of Us Part II",
     "igdbId": 26192,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5ziw.jpg",
     "rating": 90,
-    "collection": null,
+    "collection": "The Last of Us",
     "themes": [
       "Action",
       "Horror",
@@ -69,11 +69,11 @@
   {
     "title": "Days Gone",
     "igdbId": 19561,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co94bn.jpg",
     "rating": 79,
-    "collection": null,
+    "collection": "Days Gone",
     "themes": [
       "Action",
       "Horror",
@@ -92,7 +92,7 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9coo.jpg",
     "rating": 85,
-    "collection": null,
+    "collection": "Ghost",
     "themes": [
       "Action",
       "Historical",
@@ -106,7 +106,7 @@
   {
     "title": "Grand Theft Auto V",
     "igdbId": 239064,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9751.jpg",
     "rating": 87,
@@ -127,7 +127,7 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5pcj.jpg",
     "rating": 90,
-    "collection": null,
+    "collection": "NieR",
     "themes": [
       "Action",
       "Fantasy",
@@ -145,7 +145,7 @@
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r77.jpg",
     "rating": 87,
-    "collection": null,
+    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Stealth",
@@ -163,7 +163,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1q1f.jpg",
     "rating": 93,
-    "collection": null,
+    "collection": "Red Dead Redemption",
     "themes": [
       "Action",
       "Drama",
@@ -179,7 +179,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lcv.jpg",
     "rating": 89,
-    "collection": null,
+    "collection": "Red Dead Redemption",
     "themes": [
       "Action",
       "Sandbox",
@@ -195,7 +195,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
     "rating": 90,
-    "collection": null,
+    "collection": "Uncharted",
     "themes": [
       "Action",
       "Fantasy",
@@ -212,7 +212,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1tp9.jpg",
     "rating": 82,
-    "collection": null,
+    "collection": "Uncharted",
     "themes": [
       "Action",
       "Historical"
@@ -227,7 +227,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coa9dq.jpg",
     "rating": 76,
-    "collection": null,
+    "collection": "Mafia",
     "themes": [
       "Action"
     ],
@@ -241,7 +241,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9ipx.jpg",
     "rating": 89,
-    "collection": null,
+    "collection": "Death Stranding",
     "themes": [
       "Action",
       "Science fiction",
@@ -256,7 +256,7 @@
   {
     "title": "Hogwarts Legacy",
     "igdbId": 136625,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaav6.jpg",
     "rating": 79,
@@ -273,11 +273,11 @@
   {
     "title": "Assassin's Creed Origins",
     "igdbId": 28540,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co1rbe.jpg",
     "rating": 81,
-    "collection": null,
+    "collection": "Assassin's Creed",
     "themes": [
       "Action",
       "Historical",
@@ -294,7 +294,7 @@
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5h0n.jpg",
     "rating": 84,
-    "collection": null,
+    "collection": "NieR",
     "themes": [
       "Action",
       "Science fiction",
@@ -311,7 +311,7 @@
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1k.jpg",
     "rating": 84,
-    "collection": null,
+    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Science fiction",
@@ -326,11 +326,11 @@
   {
     "title": "Marvel's Spider-Man: Miles Morales",
     "igdbId": 134581,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Hack and slash/Beat 'em up",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobg1j.jpg",
     "rating": 80,
-    "collection": null,
+    "collection": "Marvel's Spider-Man",
     "themes": [
       "Action",
       "Stealth",
@@ -343,11 +343,11 @@
   {
     "title": "Ghost of Tsushima",
     "igdbId": 75235,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Role-playing (RPG)",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2crj.jpg",
     "rating": 88,
-    "collection": null,
+    "collection": "Ghost",
     "themes": [
       "Action",
       "Historical",
@@ -356,16 +356,16 @@
       "Open world"
     ],
     "developer": "Sucker Punch Productions",
-    "url": "https://www.igdb.com/games/ghost-of-tsushima"
+    "url": "https://store.playstation.com/en-us/product/UP9000-CUSA11456_00-GHOSTDIRECTORPS4"
   },
   {
     "title": "Street Fighter 6",
     "igdbId": 191692,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Fighting",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co9wxo.jpg",
     "rating": 80,
-    "collection": null,
+    "collection": "Street Fighter",
     "themes": [
       "Action",
       "Fantasy"
@@ -376,11 +376,11 @@
   {
     "title": "Horizon Chase Turbo",
     "igdbId": 96476,
-    "platform": "PS Vita",
+    "platform": "PS4",
     "genre": "Racing",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27ow.jpg",
     "rating": 74,
-    "collection": null,
+    "collection": "Horizon Chase",
     "themes": [
       "Action",
       "Kids"
@@ -391,7 +391,7 @@
   {
     "title": "It Takes Two",
     "igdbId": 135243,
-    "platform": "PS4",
+    "platform": "PS5",
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cob22v.jpg",
     "rating": 88,
@@ -409,7 +409,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/coaoiz.jpg",
     "rating": 81,
-    "collection": null,
+    "collection": "James Bond",
     "themes": [
       "Action",
       "Stealth"
@@ -425,7 +425,7 @@
     "genre": "Platform",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cobyue.jpg",
     "rating": 81,
-    "collection": null,
+    "collection": "Assassin's Creed",
     "themes": [
       "Action",
       "Science fiction",
@@ -444,7 +444,7 @@
     "genre": "Shooter",
     "cover": "https://images.igdb.com/igdb/image/upload/t_cover_big/cocv1v.jpg",
     "rating": 94,
-    "collection": null,
+    "collection": "Grand Theft Auto",
     "themes": [
       "Action",
       "Comedy",

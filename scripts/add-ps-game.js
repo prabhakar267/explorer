@@ -50,6 +50,8 @@ const PS_PLATFORMS = {
   46: 'PS Vita',
 };
 const PS_IDS = Object.keys(PS_PLATFORMS);
+// Newest console first. A game on several PlayStations gets the newest one.
+const PS_NEWEST_FIRST = [167, 48, 46, 9, 38, 8, 7];
 
 let accessToken = null;
 
@@ -81,7 +83,7 @@ async function searchGames(query) {
   const platformFilter = PS_IDS.join(',');
   const results = await igdbQuery('games', `
     search "${query}";
-    fields name, platforms, genres.name, cover.image_id, first_release_date, rating, collection.name, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
+    fields name, platforms, genres.name, cover.image_id, first_release_date, rating, collections.name, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
     where platforms = (${platformFilter});
     limit 10;
   `);
@@ -90,12 +92,8 @@ async function searchGames(query) {
 
 function getPlatform(game) {
   if (!game.platforms) return 'PS4';
-  for (const id of PS_IDS) {
-    if (game.platforms.includes(Number(id))) {
-      return PS_PLATFORMS[id];
-    }
-  }
-  return 'PS4';
+  const id = PS_NEWEST_FIRST.find((id) => game.platforms.includes(id));
+  return id ? PS_PLATFORMS[id] : 'PS4';
 }
 
 function getCoverUrl(game) {
@@ -247,7 +245,8 @@ async function run() {
     const genre = game.genres?.[0]?.name || null;
     const cover = getCoverUrl(game);
     const rating = game.rating ? Math.round(game.rating) : null;
-    const collection = game.collection?.name || null;
+    // IGDB lists the most specific series first; a game can be in several.
+    const collection = game.collections?.[0]?.name || null;
     const themes = game.themes?.map((t) => t.name) || [];
     const developer = game.involved_companies
       ?.find((c) => c.developer)?.company?.name || null;
