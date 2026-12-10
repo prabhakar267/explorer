@@ -12,6 +12,7 @@ export default function TrackerPage({
   title,
   dataUrl,
   visitedUrl,
+  keyField,
   mapOptions,
   popupContent,
   buildOverlayDetails,
@@ -44,14 +45,14 @@ export default function TrackerPage({
     [applyFilter, sites, filterState]
   );
 
-  const handlePreview = useCallback(async (siteName) => {
+  const handlePreview = useCallback(async (siteKey) => {
     const requestId = ++previewRequestId.current;
-    if (!siteName) {
+    if (!siteKey) {
       setPreviewSite(null);
       setOverlayDetails(null);
       return;
     }
-    const site = sites.find((s) => s.name === siteName);
+    const site = sites.find((s) => s[keyField] === siteKey);
     if (!site) return;
     setPreviewSite(site);
     window._explorerMapFocusSite?.(site);
@@ -63,7 +64,7 @@ export default function TrackerPage({
       return;
     }
     setOverlayDetails(buildOverlayDetails(site));
-  }, [sites, fetchOverlayDetails, buildOverlayDetails]);
+  }, [sites, keyField, fetchOverlayDetails, buildOverlayDetails]);
 
   const stats = computeStats(filteredSites, visited);
   const link = previewSite ? buildLink(previewSite) : null;
@@ -74,7 +75,7 @@ export default function TrackerPage({
   // last one.
   let nextSite = null;
   if (previewSite && filteredSites.length > 1) {
-    const idx = filteredSites.findIndex((s) => s.name === previewSite.name);
+    const idx = filteredSites.findIndex((s) => s[keyField] === previewSite[keyField]);
     if (idx >= 0) {
       nextSite = filteredSites[(idx + 1) % filteredSites.length];
     }
@@ -116,6 +117,7 @@ export default function TrackerPage({
       <ExplorerMap
         sites={filteredSites}
         visited={visited}
+        keyField={keyField}
         onPreview={handlePreview}
         mapOptions={mapOptions}
         popupContent={popupContent}
@@ -138,11 +140,11 @@ export default function TrackerPage({
       <SiteOverlay
         site={previewSite}
         details={overlayDetails}
-        isVisited={previewSite ? visited.has(previewSite.name) : false}
+        isVisited={previewSite ? visited.has(previewSite[keyField]) : false}
         onClose={() => { setPreviewSite(null); setOverlayDetails(null); }}
         linkUrl={link?.url}
         nextSiteName={nextSite ? (nextSite.fullName || nextSite.name) : null}
-        onNext={nextSite ? () => handlePreview(nextSite.name) : null}
+        onNext={nextSite ? () => handlePreview(nextSite[keyField]) : null}
       />
     </div>
   );

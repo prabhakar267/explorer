@@ -71,6 +71,7 @@ export default function Parks() {
       title="US National Parks"
       dataUrl={import.meta.env.BASE_URL + 'data/us-parks.json'}
       visitedUrl={import.meta.env.BASE_URL + 'data/visited-parks.json'}
+      keyField="id"
       mapOptions={MAP_OPTIONS}
       popupContent={popupContent}
       buildOverlayDetails={buildOverlayDetails}

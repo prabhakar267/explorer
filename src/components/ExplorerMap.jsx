@@ -154,6 +154,7 @@ function dotIcon(isVisited) {
 export default function ExplorerMap({
   sites,
   visited,
+  keyField,
   onPreview,
   mapOptions,
   popupContent,
@@ -163,8 +164,8 @@ export default function ExplorerMap({
   const mapInstanceRef = useRef(null);
   const clusterRef = useRef(null);
   const markersRef = useRef(new Map());
-  const boundaryLayersRef = useRef(new Map()); // site.name -> L.GeoJSON layer
-  const boundaryCacheRef = useRef(new Map()); // site.name -> Promise<geojson | null>
+  const boundaryLayersRef = useRef(new Map()); // site[keyField] -> L.GeoJSON layer
+  const boundaryCacheRef = useRef(new Map()); // site[keyField] -> Promise<geojson | null>
   const boundaryLoaderRef = useRef(boundaryLoader);
   boundaryLoaderRef.current = boundaryLoader;
   const onPreviewRef = useRef(onPreview);
@@ -190,33 +191,33 @@ export default function ExplorerMap({
     const wantedNames = new Set();
     let unclusteredCount = 0;
 
-    markersRef.current.forEach((marker, name) => {
+    markersRef.current.forEach((marker, key) => {
       if (!featureGroup?.hasLayer(marker)) return;
       unclusteredCount++;
-      wantedNames.add(name);
+      wantedNames.add(key);
 
-      if (layers.has(name)) return;
+      if (layers.has(key)) return;
 
-      if (!cache.has(name)) {
+      if (!cache.has(key)) {
         cache.set(
-          name,
+          key,
           Promise.resolve(loader(marker.siteData)).catch((err) => {
-            console.error(`Failed to load boundary for ${name}:`, err);
+            console.error(`Failed to load boundary for ${key}:`, err);
             return null;
           })
         );
       }
 
-      cache.get(name).then((geojson) => {
+      cache.get(key).then((geojson) => {
         if (!geojson) return;
         const currentMap = mapInstanceRef.current;
         const currentCluster = clusterRef.current;
-        const currentMarker = markersRef.current.get(name);
+        const currentMarker = markersRef.current.get(key);
         if (!currentMap || !currentCluster || !currentMarker) return;
         if (!currentCluster._featureGroup?.hasLayer(currentMarker)) return;
-        if (layers.has(name)) return;
+        if (layers.has(key)) return;
 
-        const isVisited = visitedRef.current.has(name);
+        const isVisited = visitedRef.current.has(key);
         const layer = L.geoJSON(geojson, {
           style: isVisited ? VISITED_BOUNDARY_STYLE : UNVISITED_BOUNDARY_STYLE,
         });
@@ -237,11 +238,11 @@ export default function ExplorerMap({
         });
         layer.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
-          onPreviewRef.current?.(name);
+          onPreviewRef.current?.(key);
         });
 
         layer.addTo(currentMap);
-        layers.set(name, layer);
+        layers.set(key, layer);
       });
     });
 
@@ -249,10 +250,10 @@ export default function ExplorerMap({
       console.log(`[boundaries] sync: ${unclusteredCount} unclustered, ${layers.size} layers drawn`);
     }
 
-    layers.forEach((layer, name) => {
-      if (!wantedNames.has(name)) {
+    layers.forEach((layer, key) => {
+      if (!wantedNames.has(key)) {
         layer.remove();
-        layers.delete(name);
+        layers.delete(key);
       }
     });
   }, []);
@@ -277,7 +278,7 @@ export default function ExplorerMap({
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
       zoomToBoundsOnClick: true,
-      iconCreateFunction: (c) => createClusterIcon(c, visited),
+      iconCreateFunction: (c) => createClusterIcon(c, visited, keyField),
     });
 
     map.addLayer(cluster);
@@ -314,11 +315,11 @@ export default function ExplorerMap({
     markersRef.current.clear();
 
     sites.forEach((site) => {
-      const isVisited = visited.has(site.name);
+      const isVisited = visited.has(site[keyField]);
       const marker = L.marker([site.lat, site.lng], { icon: dotIcon(isVisited) });
       marker.siteData = site;
-      marker.bindPopup(() => popupContent(site, visitedRef.current.has(site.name)), { closeButton: false });
-      markersRef.current.set(site.name, marker);
+      marker.bindPopup(() => popupContent(site, visitedRef.current.has(site[keyField])), { closeButton: false });
+      markersRef.current.set(site[keyField], marker);
       cluster.addLayer(marker);
     });
 
@@ -329,7 +330,7 @@ export default function ExplorerMap({
       const site = e.layer?.siteData;
       if (site) {
         e.originalEvent?.stopPropagation?.();
-        onPreview(site.name);
+        onPreview(site[keyField]);
       }
     });
 
@@ -360,15 +361,15 @@ export default function ExplorerMap({
 
   // Update marker styles when visited state changes
   useEffect(() => {
-    markersRef.current.forEach((marker, name) => {
-      marker.setIcon(dotIcon(visited.has(name)));
+    markersRef.current.forEach((marker, key) => {
+      marker.setIcon(dotIcon(visited.has(key)));
     });
-    boundaryLayersRef.current.forEach((layer, name) => {
-      const style = visited.has(name) ? VISITED_BOUNDARY_STYLE : UNVISITED_BOUNDARY_STYLE;
+    boundaryLayersRef.current.forEach((layer, key) => {
+      const style = visited.has(key) ? VISITED_BOUNDARY_STYLE : UNVISITED_BOUNDARY_STYLE;
       layer.setStyle(style);
     });
     if (clusterRef.current) {
-      clusterRef.current.options.iconCreateFunction = (c) => createClusterIcon(c, visited);
+      clusterRef.current.options.iconCreateFunction = (c) => createClusterIcon(c, visited, keyField);
       clusterRef.current.refreshClusters();
     }
   }, [visited]);
@@ -403,13 +404,13 @@ export default function ExplorerMap({
       const loader = boundaryLoaderRef.current;
       if (loader) {
         const cache = boundaryCacheRef.current;
-        if (!cache.has(site.name)) {
+        if (!cache.has(site[keyField])) {
           cache.set(
-            site.name,
+            site[keyField],
             Promise.resolve(loader(site)).catch(() => null)
           );
         }
-        const geojson = await cache.get(site.name);
+        const geojson = await cache.get(site[keyField]);
         if (geojson) {
           const bounds = L.geoJSON(geojson).getBounds();
           if (bounds.isValid()) {
@@ -459,13 +460,13 @@ function lerpColor(r1, g1, b1, r2, g2, b2, t) {
   ];
 }
 
-function createClusterIcon(cluster, visited) {
+function createClusterIcon(cluster, visited, keyField) {
   const markers = cluster.getAllChildMarkers();
   const childCount = cluster.getChildCount();
 
   let visitedCount = 0;
   for (const marker of markers) {
-    if (marker.siteData?.name && visited.has(marker.siteData.name)) {
+    if (marker.siteData && visited.has(marker.siteData[keyField])) {
       visitedCount++;
     }
   }

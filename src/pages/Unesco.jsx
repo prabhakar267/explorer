@@ -84,7 +84,7 @@ function buildLink(site) {
 
 function computeStats(filteredSites, visited) {
   const total = filteredSites.length;
-  const visitedCount = filteredSites.filter((s) => visited.has(s.name)).length;
+  const visitedCount = filteredSites.filter((s) => visited.has(s.id)).length;
   return [
     { label: 'Total Sites', value: total || 'Loading...' },
     { label: 'Visited', value: visitedCount },
@@ -103,6 +103,7 @@ export default function Unesco() {
       title="UNESCO World Heritage Sites"
       dataUrl={import.meta.env.BASE_URL + 'data/unesco-sites.json'}
       visitedUrl={import.meta.env.BASE_URL + 'data/visited-unesco.json'}
+      keyField="id"
       mapOptions={MAP_OPTIONS}
       popupContent={popupContent}
       buildOverlayDetails={buildOverlayDetails}
