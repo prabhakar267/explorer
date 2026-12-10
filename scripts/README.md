@@ -10,7 +10,7 @@ npm run visited
 
 ## add-ps-game.js
 
-Search the IGDB API for PlayStation games (PS1–PS5) and add them to the tracker. Fetches cover art, rating, developer, and themes. Data is saved to `public/data/ps-games.json`.
+Search the IGDB API for PlayStation games (PS1–PS5) and add them to the tracker. Fetches cover art, rating, developer, and themes. The link is the game's official site, else its PlayStation Store page, else its IGDB page. Data is saved to `public/data/ps-games.json`.
 
 Requires Twitch developer credentials in `.env`:
 

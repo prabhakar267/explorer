@@ -73,11 +73,26 @@ async function searchGames(query) {
   const platformFilter = PS_IDS.join(',');
   const results = await igdbQuery('games', `
     search "${query}";
-    fields name, genres.name, cover.image_id, first_release_date, rating, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
+    fields name, genres.name, cover.image_id, first_release_date, rating, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.type, websites.category;
     where platforms = (${platformFilter});
     limit 10;
   `);
   return results;
+}
+
+// IGDB website kinds: 1 = official site, 23 = PlayStation Store. IGDB is replacing
+// `category` with `type`, so read either.
+function pickUrl(game) {
+  const kind = (w) => w.type ?? w.category;
+  const find = (k) => game.websites?.find((w) => kind(w) === k && w.url?.startsWith('http'))?.url;
+  const official = find(1);
+  const https = (u) => {
+    if (!u) return u;
+    const x = new URL(u.replace(/^http:\/\//, 'https://'));
+    for (const k of [...x.searchParams.keys()]) if (/^(utm_|gclid|fbclid)/i.test(k)) x.searchParams.delete(k);
+    return x.href;
+  };
+  return https(official) || find(23) || game.url || null;
 }
 
 function getCoverUrl(game) {
@@ -231,8 +246,7 @@ async function run() {
     const themes = game.themes?.map((t) => t.name) || [];
     const developer = game.involved_companies
       ?.find((c) => c.developer)?.company?.name || null;
-    const psStoreUrl = game.websites?.find((w) => w.url?.includes('store.playstation.com'))?.url || null;
-    const url = psStoreUrl || game.url || null;
+    const url = pickUrl(game);
 
     console.log(`\n  Title:      ${game.name}`);
     console.log(`  Genre:      ${genre || '—'}`);
