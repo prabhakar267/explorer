@@ -40,18 +40,8 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
   process.exit(1);
 }
 
-const PS_PLATFORMS = {
-  167: 'PS5',
-  48: 'PS4',
-  9: 'PS3',
-  8: 'PS2',
-  7: 'PS1',
-  38: 'PSP',
-  46: 'PS Vita',
-};
-const PS_IDS = Object.keys(PS_PLATFORMS);
-// Newest console first. A game on several PlayStations gets the newest one.
-const PS_NEWEST_FIRST = [167, 48, 46, 9, 38, 8, 7];
+// IGDB platform IDs: PS1-PS5, PSP, PS Vita. Used only to limit search to PlayStation games.
+const PS_IDS = [167, 48, 9, 8, 7, 38, 46];
 
 let accessToken = null;
 
@@ -83,17 +73,11 @@ async function searchGames(query) {
   const platformFilter = PS_IDS.join(',');
   const results = await igdbQuery('games', `
     search "${query}";
-    fields name, platforms, genres.name, cover.image_id, first_release_date, rating, collections.name, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
+    fields name, genres.name, cover.image_id, first_release_date, rating, collections.name, themes.name, involved_companies.company.name, involved_companies.developer, url, websites.url, websites.category;
     where platforms = (${platformFilter});
     limit 10;
   `);
   return results;
-}
-
-function getPlatform(game) {
-  if (!game.platforms) return 'PS4';
-  const id = PS_NEWEST_FIRST.find((id) => game.platforms.includes(id));
-  return id ? PS_PLATFORMS[id] : 'PS4';
 }
 
 function getCoverUrl(game) {
@@ -216,12 +200,11 @@ async function run() {
           const results = await searchGames(input);
           for (const g of results) resultsById.set(g.id, g);
           return results.map((game) => {
-            const platform = getPlatform(game);
             const year = getYear(game);
             const alreadyAdded = existing.has(game.name);
             const prefix = alreadyAdded ? '[✓]' : '   ';
             return {
-              name: `${prefix} ${game.name} (${platform}, ${year})`,
+              name: `${prefix} ${game.name} (${year})`,
               value: game.id,
             };
           });
@@ -241,7 +224,6 @@ async function run() {
       continue;
     }
 
-    const platform = getPlatform(game);
     const genre = game.genres?.[0]?.name || null;
     const cover = getCoverUrl(game);
     const rating = game.rating ? Math.round(game.rating) : null;
@@ -254,7 +236,6 @@ async function run() {
     const url = psStoreUrl || game.url || null;
 
     console.log(`\n  Title:      ${game.name}`);
-    console.log(`  Platform:   ${platform}`);
     console.log(`  Genre:      ${genre || '—'}`);
     console.log(`  Year:       ${getYear(game)}`);
     console.log(`  Rating:     ${rating ? `${rating}/100` : '—'}`);
@@ -268,7 +249,7 @@ async function run() {
 
     if (ok) {
       const platinum = await confirm({ message: 'Platinum trophy earned?', default: false });
-      const entry = { title: game.name, igdbId: game.id, platform, genre, cover, rating, collection, themes, developer, url, platinum };
+      const entry = { title: game.name, igdbId: game.id, genre, cover, rating, collection, themes, developer, url, platinum };
       games.push(entry);
       existing.add(game.name);
       saveGames(games);
