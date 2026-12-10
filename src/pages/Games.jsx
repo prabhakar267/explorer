@@ -94,7 +94,7 @@ export default function Games() {
               <h3 className="game-title">{game.title}</h3>
               {game.developer && <div className="game-developer">{game.developer}</div>}
               <div className="game-meta">
-                {game.rating && <span className="game-rating">{game.rating}/100</span>}
+                {game.rating && <span className="game-rating">{game.rating.toFixed(1)}/100</span>}
               </div>
               {game.themes && game.themes.length > 0 && (
                 <div className="game-themes">

@@ -152,7 +152,7 @@ async function runRefresh() {
       console.log(`  kept ${g.rating} (IGDB returned no rating): ${g.title}`);
       continue;
     }
-    const rounded = Math.round(rating);
+    const rounded = Math.round(rating * 100) / 100;
     if (rounded === g.rating) continue;
     console.log(`  ${g.title}: ${g.rating} → ${rounded}`);
     g.rating = rounded;
@@ -226,7 +226,7 @@ async function run() {
 
     const genre = game.genres?.[0]?.name || null;
     const cover = getCoverUrl(game);
-    const rating = game.rating ? Math.round(game.rating) : null;
+    const rating = game.rating ? Math.round(game.rating * 100) / 100 : null;
     // IGDB lists the most specific series first; a game can be in several.
     const themes = game.themes?.map((t) => t.name) || [];
     const developer = game.involved_companies
@@ -237,7 +237,7 @@ async function run() {
     console.log(`\n  Title:      ${game.name}`);
     console.log(`  Genre:      ${genre || '—'}`);
     console.log(`  Year:       ${getYear(game)}`);
-    console.log(`  Rating:     ${rating ? `${rating}/100` : '—'}`);
+    console.log(`  Rating:     ${rating ? `${rating.toFixed(1)}/100` : '—'}`);
     console.log(`  Themes:     ${themes.length ? themes.join(', ') : '—'}`);
     console.log(`  Developer:  ${developer || '—'}`);
     console.log(`  URL:        ${url || '—'}`);

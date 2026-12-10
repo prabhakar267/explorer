@@ -31,7 +31,7 @@ To toggle platinum trophy status on existing games:
 npm run games -- --platinum
 ```
 
-To re-read every game's IGDB rating (non-interactive; the `Refresh PlayStation scores` workflow runs this weekly):
+To re-read every game's IGDB rating (stored as a float rounded to 2 decimals; the UI shows 1) (non-interactive; the `Refresh PlayStation scores` workflow runs this weekly):
 
 ```bash
 npm run games -- --refresh
