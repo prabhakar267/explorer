@@ -26,7 +26,7 @@
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "leaflet": "^1.9.4",
     "leaflet.markercluster": "^1.5.3",
-    "maplibre-gl": "^6.19.0",
+    "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
@@ -34,9 +34,9 @@
   "devDependencies": {
     "@inquirer/prompts": "^8.8.1",
     "@types/leaflet": "^1.9.23",
-    "@vitejs/plugin-react": "^6.3.0",
-    "mapshaper": "0.8.13",
-    "vite": "^8.4.0"
+    "@vitejs/plugin-react": "^6.3.1",
+    "mapshaper": "0.8.21",
+    "vite": "^8.4.2"
   },
   "engines": {
     "node": ">=22"
