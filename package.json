@@ -25,18 +25,18 @@
   "dependencies": {
     "@maplibre/maplibre-gl-leaflet": "^0.1.4",
     "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
+    "leaflet.markercluster": "^2.0.0",
     "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@inquirer/prompts": "^8.8.1",
+    "@inquirer/prompts": "^10.0.0",
     "@types/leaflet": "^1.9.23",
     "@vitejs/plugin-react": "^6.3.1",
-    "mapshaper": "0.8.21",
-    "vite": "^8.4.2"
+    "mapshaper": "^0.8.23",
+    "vite": "^8.4.4"
   },
   "engines": {
     "node": ">=22"
