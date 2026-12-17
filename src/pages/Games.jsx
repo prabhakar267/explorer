@@ -22,7 +22,9 @@ export default function Games() {
         counts[t] = (counts[t] || 0) + 1;
       }
     }
-    return Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    return Object.entries(counts)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 10);
   }, [games]);
 
   return (
