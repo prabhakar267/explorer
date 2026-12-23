@@ -164,6 +164,24 @@ function parseCSVRows(csvText) {
   return rows;
 }
 
+// UNESCO's name_en carries raw HTML (<i>, <em>, <U>g</U>, <br /><small>...).
+// Underlined letters become letter + U+0331 (combining macron below), other
+// tags are dropped, and a <br /> before <small> becomes " – ". A name without
+// tags or entities comes back unchanged.
+function cleanName(name) {
+  if (!/[<&]/.test(name)) return name;
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  return name
+    .replace(/<u>(.*?)<\/u>/gi, (_, t) => Array.from(t, (c) => c + '\u0331').join(''))
+    .replace(/<br\s*\/?>\s*<small>/gi, ' \u2013 ')
+    .replace(/<\/?[a-z][^>]*>/gi, '')
+    .replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, d, h, n) =>
+      d ? String.fromCodePoint(+d) : h ? String.fromCodePoint(parseInt(h, 16)) : entities[n.toLowerCase()] ?? m)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .normalize('NFC');
+}
+
 function parseCSV(csvText) {
   // The export is UTF-8 with a BOM, which would otherwise end up glued to
   // the first header name.
@@ -192,7 +210,7 @@ function parseCSV(csvText) {
 
     sites.push({
       id: fields[idIndex].trim(),
-      name: fields[nameIndex].trim() || 'Unknown Site',
+      name: cleanName(fields[nameIndex].trim()) || 'Unknown Site',
       country: fields[countryIndex].trim() || 'Unknown Country',
       lat,
       lng,
@@ -260,6 +278,7 @@ function loadExisting() {
     } catch { /* no wiki file yet */ }
     // Re-attach wiki for cache lookup during this run.
     for (const s of sites) {
+      s.name = cleanName(s.name);
       if (wiki[s.name]) s.wikipedia = wiki[s.name];
     }
     return sites;
